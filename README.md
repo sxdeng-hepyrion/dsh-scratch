@@ -84,8 +84,15 @@ dsh plugin add dsh-scratch
 
 - `index.js` — the plugin: waits for `workspaceRegistry` and `sessionPersistence`, creates or reuses the workspace, then cleans up as described.
 - `cordis.patch.yml` — inserts the plugin row into the profile's layer stack.
+- `test/` — unit tests for the path guards and the cleanup targets (`node --test test/*.test.js`).
 
-No client code, so no frontend build is required.
+No client code, so no frontend build is required. Developed against DSH 0.2.2-rc.5.
+
+A scratch session's writable scope is the scratch directory itself: writes to real projects still need approval, so one-off scripts land where the cleanup covers them.
+
+## Publishing
+
+`dsh-scratch` is unclaimed on npm at the time of writing. `npm publish` from this directory uses the public `publishConfig` already set; afterwards users install it with `dsh plugin add dsh-scratch`.
 
 ## License
 

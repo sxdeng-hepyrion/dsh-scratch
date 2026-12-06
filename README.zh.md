@@ -80,12 +80,17 @@ DSH 里每条会话都是持久记录,绑定一个工作目录,日志写在 `$DS
 dsh plugin add dsh-scratch
 ```
 
+发布:`dsh-scratch` 这个名字在 npm 上还没有被占用,`package.json` 里的 `publishConfig` 已设为公开;在本目录执行 `npm publish` 即可,之后按上面的命令安装。
+
 ## 实现
 
 - `index.js` — 插件入口。等 `workspaceRegistry` 与 `sessionPersistence` 就绪,建/复用工作区,然后按上面的规则清理。
 - `cordis.patch.yml` — 把插件插进 profile 的层栈。
+- `test/` — 路径守卫与清理目标的单元测试(`node --test test/*.test.js`)。
 
-没有 client 端代码,不需要重新构建前端。
+没有 client 端代码,不需要重新构建前端。插件在 DSH 0.2.2-rc.5 上开发。
+
+临时会话的写权限范围就是这个目录:agent 在会话里能直接写的只有临时目录,想动真实项目仍需审批,所以一次性脚本天然落在清理覆盖的地方。
 
 ## 许可证
 
