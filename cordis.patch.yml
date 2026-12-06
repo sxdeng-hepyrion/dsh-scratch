@@ -1,0 +1,7 @@
+# dsh-scratch bundle patch: mount the scratch-area host plugin into the profile tree.
+#
+# One row only. The plugin creates (or reuses) its dedicated workspace, then on a
+# cold start removes last run's scratch session logs and every file in the area.
+- insert:
+    - id: dsh-scratch
+      name: 'dsh-scratch'

@@ -1,0 +1,46 @@
+{
+  "name": "dsh-scratch",
+  "version": "0.1.0",
+  "description": "Disposable scratch workspace for DeepSeek Harness: a dedicated working directory whose throwaway conversations and files are deleted when the host starts, so casual questions and one-off scripts never pile up in real projects.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "scratch",
+    "ephemeral",
+    "workspace"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0-0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

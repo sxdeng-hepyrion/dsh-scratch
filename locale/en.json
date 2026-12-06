@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Scratch workspace",
+    "description": "Adds a Scratch workspace to the sidebar for throwaway questions and one-off scripts. The session logs and files created there are removed every time the host starts, so casual work never piles up in a real project. Usage: open the Scratch workspace and click New Session; the directory defaults to $DSH_HOME/scratch. Limitations: cleanup runs only at host start, so content accumulates while the host runs; a session is still written to disk until the next start, and archiving is not deletion; disabling the plugin keeps the directory and its records and stops the cleanup."
+  }
+}
