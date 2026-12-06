@@ -53,10 +53,21 @@ export function expandTilde(value) {
   return value
 }
 
+/** Compare paths the way the platform does: Windows paths are case-insensitive. */
+function normalizedForCompare(value) {
+  const resolved = path.resolve(value)
+  return process.platform === 'win32' ? resolved.toLowerCase() : resolved
+}
+
+/** Whether two paths name the same location on this platform. */
+function samePath(left, right) {
+  return normalizedForCompare(left) === normalizedForCompare(right)
+}
+
 /** Whether `child` is `parent` itself or lies underneath it. */
 export function isInside(child, parent) {
-  const target = path.resolve(child)
-  const base = path.resolve(parent)
+  const target = normalizedForCompare(child)
+  const base = normalizedForCompare(parent)
   if (target === base) return true
   const relative = path.relative(base, target)
   return relative !== '' && !relative.startsWith('..') && !path.isAbsolute(relative)
@@ -168,7 +179,7 @@ async function ensureWorkspace(ctx, registry, root, config) {
  * from the persistence snapshot, so no layout is guessed; the session set comes
  * from the header, so a stray path can never widen the match.
  */
-async function wipeScratchSessions(ctx, registry, persistence, { root, home }) {
+export async function wipeScratchSessions(ctx, registry, persistence, { root, home }) {
   const sessionsRoot = path.join(home, 'sessions')
   let snapshots
   try {
@@ -189,9 +200,12 @@ async function wipeScratchSessions(ctx, registry, persistence, { root, home }) {
     const location = snapshot.location
     if (!location || location.kind !== 'jsonl' || typeof location.path !== 'string') continue
     const directory = path.dirname(location.path)
-    // Only ever remove one session directory directly under the project
-    // directory that holds it.
-    if (!isInside(directory, sessionsRoot) || path.dirname(directory) === sessionsRoot) continue
+    // Only ever remove one session directory: <sessions root>/<project>/<id>.
+    // The header decides which sessions are scratch ones, but the snapshot
+    // decides the filesystem target, so this shape check keeps a bad location
+    // from turning into a recursive delete of the session root itself.
+    if (!isInside(directory, sessionsRoot)) continue
+    if (!samePath(path.dirname(path.dirname(directory)), sessionsRoot)) continue
     try {
       fs.rmSync(directory, { recursive: true, force: true, maxRetries: 3 })
       deleted.push(id)
@@ -219,7 +233,7 @@ async function wipeScratchSessions(ctx, registry, persistence, { root, home }) {
 }
 
 /** Remove every child of the scratch area, keeping only the plugin's own marker. */
-function wipeScratchFiles(ctx, { root, markerPath }) {
+export function wipeScratchFiles(ctx, { root, markerPath }) {
   let names
   try {
     names = fs.readdirSync(root)
@@ -231,7 +245,7 @@ function wipeScratchFiles(ctx, { root, markerPath }) {
   let removed = 0
   for (const entry of names) {
     const target = path.join(root, entry)
-    if (path.resolve(target) === marker) continue
+    if (samePath(target, marker)) continue
     try {
       fs.rmSync(target, { recursive: true, force: true, maxRetries: 3 })
       removed += 1
