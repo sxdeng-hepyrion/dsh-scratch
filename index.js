@@ -135,8 +135,10 @@ async function run(ctx, config) {
   }
   // DSH only initializes its default workspace while the registry and session
   // history are both empty. Registering ours first would take that away on a
-  // fresh install, so on an empty registry we leave creation to a later start.
-  if (registry.list().length === 0) {
+  // fresh install, so an empty registry defers creation — but only once it has
+  // had time to load, otherwise a slow bootstrap would skip the scratch area on
+  // every start.
+  if (!(await waitForWorkspaces(registry, 15000))) {
     log(ctx, 'info', 'dsh-scratch: 工作区注册表为空,临时工作区留到下次启动创建')
     return
   }
@@ -302,8 +304,21 @@ function safeGet(ctx, key) {
   }
 }
 
-async function waitForService(ctx, key, timeoutMs = SERVICE_TIMEOUT_MS) {
+/** Wait until the registry has loaded at least one Workspace. */
+async function waitForWorkspaces(registry, timeoutMs) {
   const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    try {
+      if (registry.list().length > 0) return true
+    } catch {
+      /* the service may still be settling */
+    }
+    await new Promise(resolve => setTimeout(resolve, 250))
+  }
+  return false
+}
+
+async function waitForService(ctx, key, timeoutMs = SERVICE_TIMEOUT_MS) {  const deadline = Date.now() + timeoutMs
   while (Date.now() < deadline) {
     const service = safeGet(ctx, key)
     if (service) return service
