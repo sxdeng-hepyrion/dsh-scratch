@@ -14,8 +14,8 @@ dsh-market 的插件列表来自 [awesome-dsh-plugin](https://github.com/awesome
 - [x] 双语 README、图标、MIT
 - [x] `locale/*.json` 提供 `meta.title` / `meta.description`
 - [ ] 发布到 npm
-- [ ] 建 GitHub 仓库
-- [ ] 向上游目录提 PR
+- [x] 建 GitHub 仓库(`sxdeng-hepyrion/dsh-scratch`)
+- [x] 向上游目录提 PR(awesome-dsh-plugin#23401)
 
 ## 建议条目
 

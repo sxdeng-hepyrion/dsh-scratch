@@ -74,13 +74,13 @@ DSH 里每条会话都是持久记录,绑定一个工作目录,日志写在 `$DS
 
 本地目录安装:DSH 的「插件」→「添加插件」→ 选择本目录。或者用 `plugin_manager` 的 `install_bundle`,目标指向这个目录。
 
-从 npm 安装:
+从 npm 安装(尚未发布;发布后可用):
 
 ```sh
 dsh plugin add dsh-scratch
 ```
 
-发布:`dsh-scratch` 这个名字在 npm 上还没有被占用,`package.json` 里的 `publishConfig` 已设为公开;在本目录执行 `npm publish` 即可,之后按上面的命令安装。
+发布:`dsh-scratch` 尚未发布到 npm。`package.json` 里的 `publishConfig` 已设为公开;在本目录执行 `npm publish` 即可,之后按上面的命令安装。
 
 ## 实现
 

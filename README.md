@@ -74,7 +74,7 @@ Session-log deletion targets the `location.path` reported by the persistence sna
 
 Local directory: DSH **Plugins** → **Add plugin** → pick this directory, or use `plugin_manager` `install_bundle` with this directory as the target.
 
-From npm:
+From npm, once published (it is not on npm yet):
 
 ```sh
 dsh plugin add dsh-scratch
@@ -92,7 +92,7 @@ A scratch session's writable scope is the scratch directory itself: writes to re
 
 ## Publishing
 
-`dsh-scratch` is unclaimed on npm at the time of writing. `npm publish` from this directory uses the public `publishConfig` already set; afterwards users install it with `dsh plugin add dsh-scratch`.
+`dsh-scratch` has not been published to npm yet. `npm publish` from this directory uses the public `publishConfig` already set; afterwards users install it with `dsh plugin add dsh-scratch`.
 
 ## License
 
