@@ -22,7 +22,7 @@ dsh-market 的插件列表来自 [awesome-dsh-plugin](https://github.com/awesome
 分类:`Sessions & Messages`(它改的是会话与工作区的生命周期,不是纯外观)。
 
 ```markdown
-- [<owner>/dsh-scratch](https://github.com/<owner>/dsh-scratch) - A disposable Scratch workspace: one dedicated directory whose session logs and files are removed at every Host start, so casual questions and one-off scripts never accumulate in real projects. Cleanup runs only at start; archiving is not involved.
+- [sxdeng-hepyrion/dsh-scratch](https://github.com/sxdeng-hepyrion/dsh-scratch) - A disposable Scratch workspace: one dedicated directory whose session logs and files are removed at every Host start, so casual questions and one-off scripts never accumulate in real projects. Cleanup runs only at start; archiving is not involved.
 ```
 
 描述里点明了"只在启动时清理"和"不涉及归档",这两条是实际行为,也是最容易被误读成"实时删除"的地方。
